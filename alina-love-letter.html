@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffb3d1">
+<title>Alina, I love u 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#fff3f7;
+    --pink-1:#ffd6e6;
+    --pink-2:#ffb3d1;
+    --pink-3:#ff8fb8;
+    --rose-gold:#e39aae;
+    --plum:#5c3348;
+    --plum-light:#8a5a71;
+    --cream:#fffaf6;
+    --gold:#f0c987;
+    --shadow: 0 10px 30px rgba(200, 90, 140, 0.18);
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    background: radial-gradient(circle at 20% 10%, var(--pink-1), var(--blush) 45%), var(--blush);
+    font-family:'Quicksand', sans-serif;
+    color:var(--plum);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  .bg-hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+  .bg-hearts span{
+    position:absolute;bottom:-10%;
+    font-size:1.4rem;
+    color:var(--pink-2);
+    opacity:.55;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg);opacity:0;}
+    10%{opacity:.6;}
+    100%{transform:translateY(-115vh) rotate(25deg);opacity:0;}
+  }
+
+  .screen{
+    position:relative;
+    z-index:1;
+    min-height:100vh;
+    min-height:100dvh;
+    width:100%;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:calc(24px + var(--safe-top)) 14px calc(40px + var(--safe-bottom));
+    text-align:center;
+  }
+  .screen.active{display:flex;}
+
+  h1,h2,h3{font-family:'Dancing Script', cursive; margin:0;}
+  h1{font-size:clamp(2.1rem,9vw,4.2rem); color:var(--pink-3); text-shadow:0 2px 0 rgba(255,255,255,.6);}
+  h2{font-size:clamp(1.6rem,6vw,2.6rem); color:var(--plum);}
+  h3{font-size:clamp(1.4rem,6vw,2rem); color:var(--pink-3);}
+  p{line-height:1.6;}
+
+  .welcome-card{
+    background:var(--cream);
+    border-radius:26px;
+    padding:36px 24px;
+    box-shadow:var(--shadow);
+    max-width:440px;
+    width:100%;
+    border:2px solid var(--pink-1);
+    animation: popIn .7s cubic-bezier(.2,.9,.3,1.2);
+  }
+  @keyframes popIn{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .subtitle{margin-top:10px;color:var(--plum-light);font-weight:600;letter-spacing:.3px;font-size:.95rem;}
+  .heartline{font-size:1.5rem;margin:14px 0;}
+
+  .btn{
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    color:#fff;
+    background:linear-gradient(135deg, var(--pink-3), var(--rose-gold));
+    border:none;
+    padding:14px 30px;
+    min-height:48px;
+    border-radius:999px;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(255,143,184,.45);
+    transition:transform .15s ease, box-shadow .15s ease;
+    margin-top:16px;
+    touch-action:manipulation;
+  }
+  .btn:hover{transform:translateY(-2px) scale(1.02);}
+  .btn:active{transform:translateY(0) scale(.97);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;}
+  .btn.small{padding:10px 20px;font-size:.88rem;min-height:42px;}
+
+  .hub-title{max-width:600px;padding:0 6px;}
+  .progress-wrap{
+    width:100%;max-width:380px;
+    margin:16px auto 6px;
+  }
+  .progress-track{
+    height:16px;border-radius:999px;background:#ffe3ee;
+    overflow:hidden;border:2px solid #fff;box-shadow:inset 0 2px 4px rgba(0,0,0,.05);
+  }
+  .progress-fill{
+    height:100%;border-radius:999px;
+    background:linear-gradient(90deg,var(--pink-2),var(--pink-3));
+    width:0%;transition:width .6s ease;
+  }
+  .progress-label{margin-top:8px;font-weight:700;color:var(--plum-light);font-size:.9rem;}
+
+  .games-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+    max-width:420px;
+    width:100%;
+    margin-top:22px;
+  }
+  @media (min-width:560px){
+    .games-grid{grid-template-columns:repeat(2,1fr); max-width:640px;}
+  }
+  .game-card{
+    background:var(--cream);
+    border:2px solid var(--pink-1);
+    border-radius:20px;
+    padding:18px 16px;
+    box-shadow:var(--shadow);
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    position:relative;
+    transition:transform .2s ease;
+  }
+  .game-card:active{transform:scale(.98);}
+  .game-icon{font-size:2.2rem;}
+  .game-name{font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--pink-3);}
+  .game-desc{font-size:.82rem;color:var(--plum-light);min-height:auto;}
+  .stamp{
+    position:absolute;top:-9px;right:-9px;
+    width:36px;height:36px;border-radius:50%;
+    background:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;box-shadow:0 4px 10px rgba(0,0,0,.15);
+    border:2px solid #fff;
+    transform:rotate(12deg);
+  }
+  .piece-preview{
+    display:none;
+    margin-top:6px;
+    font-size:.8rem;
+    font-style:italic;
+    color:var(--plum-light);
+    background:#fff0f6;
+    border-radius:10px;
+    padding:8px 10px;
+    animation: fadeInUp .5s ease;
+  }
+  .piece-preview.show{display:block;}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .letter-btn-wrap{margin-top:28px;}
+
+  .game-container{
+    background:var(--cream);
+    border-radius:24px;
+    border:2px solid var(--pink-1);
+    box-shadow:var(--shadow);
+    padding:44px 16px 26px;
+    max-width:480px;
+    width:100%;
+    position:relative;
+  }
+  .back-link{
+    position:absolute; top:14px; left:14px;
+    font-size:.85rem; color:var(--plum-light); cursor:pointer;
+    font-weight:700; text-decoration:none;
+    padding:8px; margin:-8px;
+    touch-action:manipulation;
+  }
+  .back-link:active{color:var(--pink-3);}
+  .game-status{margin-top:10px; min-height:24px; font-weight:700; color:var(--pink-3); font-size:.95rem;}
+  .game-instructions{font-size:.85rem;color:var(--plum-light);margin:2px 0 0;}
+
+  .catch-zone{
+    position:relative;
+    height:min(56vh, 400px);
+    background:linear-gradient(180deg,#fff0f6,#ffe3ee);
+    border-radius:16px;
+    overflow:hidden;
+    margin-top:12px;
+    border:2px dashed var(--pink-2);
+    touch-action:none;
+  }
+  .falling{position:absolute;font-size:1.7rem;user-select:none;top:-40px;will-change:top;}
+  .basket{
+    position:absolute;bottom:6px;
+    width:64px;height:64px;
+    font-size:2.4rem;
+    text-align:center;
+    transform:translateX(-50%);
+    pointer-events:none;
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,.15));
+    transition:transform .05s linear;
+  }
+  .hud{display:flex;justify-content:space-between;font-weight:700;margin-top:8px;color:var(--plum-light);font-size:.9rem;}
+
+  .memory-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;
+  }
+  @media (min-width:420px){
+    .memory-grid{grid-template-columns:repeat(4,1fr);}
+  }
+  .mem-card{
+    aspect-ratio:1/1;background:var(--pink-2);border-radius:12px;
+    display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+    cursor:pointer;color:transparent;user-select:none;
+    transition:transform .3s;
+    box-shadow:0 3px 8px rgba(0,0,0,.08);
+    touch-action:manipulation;
+    min-height:60px;
+  }
+  .mem-card.flipped, .mem-card.matched{background:var(--cream);color:inherit;border:2px solid var(--pink-2);}
+  .mem-card.matched{opacity:.5;}
+
+  .whack-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;
+  }
+  .whack-hole{
+    aspect-ratio:1/1;background:#ffe3ee;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.9rem;cursor:pointer;border:2px solid var(--pink-1);
+    touch-action:manipulation;
+    min-height:66px;
+  }
+  .whack-hole.up{background:var(--pink-2);}
+
+  .scramble-word{
+    font-size:clamp(1.5rem,7vw,2rem);letter-spacing:5px;font-weight:700;color:var(--pink-3);margin:16px 0 6px;
+    word-break:break-all;
+  }
+  .scramble-input{
+    font-family:'Quicksand',sans-serif;font-size:1.05rem;padding:12px 16px;
+    border-radius:14px;border:2px solid var(--pink-2);width:85%;max-width:260px;
+    text-align:center;outline:none;
+  }
+  .scramble-input:focus{border-color:var(--pink-3);}
+  .scramble-progress{margin-top:8px;font-size:.8rem;color:var(--plum-light);}
+
+  .envelope-stage{display:flex;flex-direction:column;align-items:center;width:100%;}
+  .envelope{
+    width:min(280px, 78vw);
+    height:min(185px, 52vw);
+    position:relative;
+    cursor:pointer;
+    margin-top:8px;
+    touch-action:manipulation;
+  }
+  .env-body{
+    position:absolute;inset:0;
+    background:linear-gradient(135deg,#ffd6e6,#ffb3d1);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+  }
+  .env-flap{
+    position:absolute;top:0;left:0;width:100%;height:0;
+    border-left:min(140px,39vw) solid transparent;
+    border-right:min(140px,39vw) solid transparent;
+    border-top:min(96px,27vw) solid #ff9bc0;
+    transform-origin:top;
+    transition:transform .8s ease;
+    border-radius:14px 14px 0 0;
+  }
+  .envelope.open .env-flap{transform:rotateX(180deg);}
+  .seal{
+    position:absolute;left:50%;top:34%;transform:translate(-50%,0);
+    width:50px;height:50px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ff9bc0, var(--rose-gold));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-family:'Dancing Script',cursive;font-size:1.4rem;
+    box-shadow:0 4px 10px rgba(0,0,0,.2);
+    z-index:2;
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .envelope.open .seal{opacity:0;transform:translate(-50%,0) scale(.4);}
+  .env-hint{margin-top:14px;color:var(--plum-light);font-weight:600;font-size:.85rem;}
+
+  .letter-paper{
+    display:none;
+    background:var(--cream);
+    background-image: repeating-linear-gradient(#fffaf6 0px, #fffaf6 33px, #ffe9f1 34px);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:26px 20px;
+    max-width:600px;
+    width:100%;
+    margin-top:20px;
+    text-align:left;
+    border:2px solid var(--pink-1);
+    animation: unfold .9s ease;
+  }
+  @keyframes unfold{from{transform:scaleY(.05);opacity:0;}to{transform:scaleY(1);opacity:1;}}
+  .letter-paper.show{display:block;}
+  .letter-paper h2{text-align:center;color:var(--pink-3);margin-bottom:16px;font-size:clamp(1.5rem,6vw,2.2rem);}
+  .letter-paper p{margin:0 0 15px;font-size:.98rem;}
+  .signature{font-family:'Dancing Script',cursive;font-size:1.5rem;color:var(--pink-3);text-align:right;margin-top:20px;}
+
+  .confetti-heart{
+    position:fixed;top:-40px;font-size:1.4rem;pointer-events:none;z-index:50;
+    animation: fall linear forwards;
+  }
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2;}}
+
+  footer.credit{margin-top:22px;font-size:.72rem;color:var(--plum-light);opacity:.6;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-hearts" id="bgHearts"></div>
+
+<section class="screen active" id="screen-welcome">
+  <div class="welcome-card">
+    <h1>Alina, I love u 💗</h1>
+    <div class="heartline">💌 🩷 💌</div>
+    <p class="subtitle">I hid a letter for u… but it broke into pieces.<br>Win the little games to bring it back together.</p>
+    <button class="btn" onclick="goTo('screen-hub')">Let's start 🎀</button>
+  </div>
+</section>
+
+<section class="screen" id="screen-hub">
+  <h2 class="hub-title">Collect every piece of ur letter 💗</h2>
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label"><span id="progressLabel">0/4</span> pieces found</div>
+  </div>
+
+  <div class="games-grid">
+    <div class="game-card">
+      <div class="stamp" id="stamp-catch" style="display:none;">✔</div>
+      <div class="game-icon">🧺</div>
+      <div class="game-name">Heart Catcher</div>
+      <div class="game-desc">Drag the basket to catch 15 hearts. Avoid the broken ones 💔.</div>
+      <button class="btn small" onclick="openGame('catch')">Play</button>
+      <div class="piece-preview" id="preview-catch">"I wish u could see what happens to my heart every time I think about u…"</div>
+    </div>
+    <div class="game-card">
+      <div class="stamp" id="stamp-memory" style="display:none;">✔</div>
+      <div class="game-icon">🃏</div>
+      <div class="game-name">Memory Match</div>
+      <div class="game-desc">Flip the cards and find all 6 matching pairs.</div>
+      <button class="btn small" onclick="openGame('memory')">Play</button>
+      <div class="piece-preview" id="preview-memory">"There are billions of people in this world, yet somehow my heart chose u…"</div>
+    </div>
+    <div class="game-card">
+      <div class="stamp" id="stamp-whack" style="display:none;">✔</div>
+      <div class="game-icon">🔨</div>
+      <div class="game-name">Whack-a-Heart</div>
+      <div class="game-desc">Tap 10 hearts as they pop up before time runs out.</div>
+      <button class="btn small" onclick="openGame('whack')">Play</button>
+      <div class="piece-preview" id="preview-whack">"There will always be someone who believes in u with all his heart…"</div>
+    </div>
+    <div class="game-card">
+      <div class="stamp" id="stamp-scramble" style="display:none;">✔</div>
+      <div class="game-icon">🔤</div>
+      <div class="game-name">Word Scramble</div>
+      <div class="game-desc">Unscramble 3 sweet little words.</div>
+      <button class="btn small" onclick="openGame('scramble')">Play</button>
+      <div class="piece-preview" id="preview-scramble">"I luvws u with every heartbeat, every breath, and every piece of my soul…"</div>
+    </div>
+  </div>
+
+  <div class="letter-btn-wrap">
+    <button class="btn" id="readLetterBtn" disabled onclick="goTo('screen-letter')">Read the letter 💌</button>
+  </div>
+</section>
+
+<section class="screen" id="screen-catch">
+  <div class="game-container">
+    <span class="back-link" onclick="backToHub()">&larr; back</span>
+    <h3>Heart Catcher 🧺</h3>
+    <p class="game-instructions">Drag ur finger left and right across the box to move the basket. Catch 💗, avoid 💔!</p>
+    <div class="hud"><span id="catchScore">Score: 0 / 15</span><span id="catchTime">Time: 25</span></div>
+    <div class="catch-zone" id="catchZone">
+      <div class="basket" id="basket">🧺</div>
+    </div>
+    <div class="game-status" id="catchStatus"></div>
+    <button class="btn small" id="catchStartBtn" onclick="startCatchGame()">Start</button>
+  </div>
+</section>
+
+<section class="screen" id="screen-memory">
+  <div class="game-container">
+    <span class="back-link" onclick="backToHub()">&larr; back</span>
+    <h3>Memory Match 🃏</h3>
+    <p class="game-instructions">Find all 6 matching pairs.</p>
+    <div class="memory-grid" id="memoryGrid"></div>
+    <div class="game-status" id="memoryStatus"></div>
+  </div>
+</section>
+
+<section class="screen" id="screen-whack">
+  <div class="game-container">
+    <span class="back-link" onclick="backToHub()">&larr; back</span>
+    <h3>Whack-a-Heart 🔨</h3>
+    <p class="game-instructions">Tap the pink hearts as fast as u can. Reach 10!</p>
+    <div class="hud"><span id="whackScore">Score: 0 / 10</span><span id="whackTime">Time: 20</span></div>
+    <div class="whack-grid" id="whackGrid"></div>
+    <div class="game-status" id="whackStatus"></div>
+    <button class="btn small" id="whackStartBtn" onclick="startWhackGame()">Start</button>
+  </div>
+</section>
+
+<section class="screen" id="screen-scramble">
+  <div class="game-container">
+    <span class="back-link" onclick="backToHub()">&larr; back</span>
+    <h3>Word Scramble 🔤</h3>
+    <p class="game-instructions">Unscramble the word and tap "Check" or press Enter.</p>
+    <div class="scramble-word" id="scrambleWord"></div>
+    <input class="scramble-input" id="scrambleInput" placeholder="type here..." autocomplete="off" autocapitalize="characters">
+    <div style="margin-top:12px;">
+      <button class="btn small" onclick="checkScramble()">Check</button>
+    </div>
+    <div class="scramble-progress" id="scrambleProgress">Word 1 / 3</div>
+    <div class="game-status" id="scrambleStatus"></div>
+  </div>
+</section>
+
+<section class="screen" id="screen-letter">
+  <div class="envelope-stage">
+    <h2>A letter for u, Alina</h2>
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <div class="env-body"></div>
+      <div class="env-flap"></div>
+      <div class="seal">A♥</div>
+    </div>
+    <div class="env-hint" id="envHint">tap the envelope to open it 💌</div>
+
+    <div class="letter-paper" id="letterPaper">
+      <h2>My Dearest Alina,</h2>
+      <p>I wish u could see what happens to my heart every time I think about u. It's impossible to explain with words, because no sentence could ever be enough to describe how much u mean to me. Somehow, without even trying, u became the most beautiful part of my life. U became my favorite thought, my favorite smile, and the person my heart always searches for.</p>
+      <p>Sometimes I just stop whatever I'm doing because u suddenly cross my mind. Then I smile without realizing it. It's funny how someone can change everything just by existing. U have a way of making my world brighter, calmer, and more beautiful. Even on the hardest days, thinking about u reminds me that there is still something beautiful in this world.</p>
+      <p>I dunt know if u truly understand how special u are. U are so much more than pretty. Ur heart, ur kindness, ur little laugh, the way u talk, the way u care, and even the little things u probably dunt notice about urself are the reasons I keep falling for u over and over again.</p>
+      <p>If I could have one wish, it wouldn't be money, fame, or anything like that. It would simply be to see u smile every single day. Because when u smile, it feels like the whole world becomes lighter. I would do anything just to know that u are happy.</p>
+      <p>There are billions of people in this world, yet somehow my heart chose u. Out of everyone, it was always u. I dunt need someone perfect because, to me, u already are. Ur imperfections are part of what makes u so beautiful. They make u real, unique, and unforgettable.</p>
+      <p>Sometimes I get scared because I care about u so much. The thought of losing someone as precious as u hurts more than I can explain. I never want u to doubt how important u are to me. U are the first person I think about when I wake up and the last person on my mind before I close my eyes at night.</p>
+      <p>I hope that whenever life gets difficult, u remember that there will always be someone who believes in u with all his heart. Someone who sees beauty in every part of u. Someone who will always be proud of u, even when u feel like u aren't enough.</p>
+      <p>If one day u feel like the world has forgotten about u, please remember this letter. Remember that there is someone whose heart beats faster because of u. Someone whose happiest moments are the ones spent talking to u. Someone who thanks life every day simply because u exist.</p>
+      <p>I dunt need perfect moments, expensive gifts, or fairy tales. As long as I have u, even the smallest moments become unforgettable. A simple conversation with u means more to me than a thousand words from anyone else. Ur voice brings peace to my heart in a way nothing else ever could.</p>
+      <p>I wish I could hug u whenever u feel sad, hold ur hand whenever u feel scared, and remind u every single day how amazing u are. I wish u could feel even a small part of what I feel for u, because then u would never question how deeply I care.</p>
+      <p>There will never be enough words to explain everything inside my heart. Every "I miss u" means so much more than those three words. Every "goodnight" secretly means that I can't wait until I can talk to u again. Every moment without u feels incomplete because my favorite place has always been wherever u are.</p>
+      <p>Alina, u are the most beautiful chapter of my life. U are my peace, my happiness, my safe place, and my favorite dream. If my heart could speak instead of these words, it would only repeat one thing forever...</p>
+      <p>I luvws u with every heartbeat, every breath, and every piece of my soul. I will always admire u, always care about u, and always keep a place in my heart that belongs only to u.</p>
+      <p class="signature">Forever and always,<br>The boy whose heart will always belong to u.</p>
+    </div>
+  </div>
+  <footer class="credit">made with 💗 for Alina</footer>
+</section>
+
+<script>
+const STORAGE_KEY = 'alina_letter_progress';
+let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"catch":false,"memory":false,"whack":false,"scramble":false}');
+function saveProgress(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }
+function vibrate(ms){ if(navigator.vibrate) navigator.vibrate(ms); }
+
+function markComplete(id){
+  if(progress[id]) return;
+  progress[id] = true;
+  saveProgress();
+  refreshHub();
+  spawnConfetti();
+  vibrate([40,30,40]);
+}
+
+function refreshHub(){
+  const map = {catch:'stamp-catch', memory:'stamp-memory', whack:'stamp-whack', scramble:'stamp-scramble'};
+  let count = 0;
+  for(const k in map){
+    const el = document.getElementById(map[k]);
+    const preview = document.getElementById('preview-'+k);
+    if(progress[k]){ el.style.display='flex'; preview.classList.add('show'); count++; }
+    else{ el.style.display='none'; preview.classList.remove('show'); }
+  }
+  document.getElementById('progressLabel').textContent = count + '/4';
+  document.getElementById('progressFill').style.width = (count/4*100) + '%';
+  document.getElementById('readLetterBtn').disabled = count < 4;
+}
+
+(function initBgHearts(){
+  const wrap = document.getElementById('bgHearts');
+  const symbols = ['💗','💕','🩷','💖'];
+  const n = window.innerWidth < 480 ? 10 : 16;
+  for(let i=0;i<n;i++){
+    const s = document.createElement('span');
+    s.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    s.style.left = Math.random()*100 + '%';
+    s.style.animationDuration = (10+Math.random()*12)+'s';
+    s.style.animationDelay = (Math.random()*12)+'s';
+    s.style.fontSize = (1+Math.random()*1.6)+'rem';
+    wrap.appendChild(s);
+  }
+})();
+
+function spawnConfetti(){
+  const symbols = ['💗','💕','🩷','💖','✨'];
+  const n = window.innerWidth < 480 ? 16 : 26;
+  for(let i=0;i<n;i++){
+    const h = document.createElement('div');
+    h.className='confetti-heart';
+    h.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    h.style.left = Math.random()*100+'vw';
+    h.style.animationDuration = (2+Math.random()*1.8)+'s';
+    h.style.fontSize = (1+Math.random()*1.2)+'rem';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(), 4000);
+  }
+}
+
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id === 'screen-hub') refreshHub();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function backToHub(){
+  stopAllGames();
+  goTo('screen-hub');
+}
+function stopAllGames(){
+  catchActive=false; clearInterval(catchInterval); clearInterval(catchTimerInterval); cancelAnimationFrame(catchRAF);
+  whackActive=false; clearInterval(whackTimerInterval); clearInterval(whackSpawnInterval);
+}
+
+function openGame(name){
+  goTo('screen-' + name);
+  if(name === 'memory') initMemoryGame();
+  if(name === 'whack') resetWhackBoard();
+  if(name === 'scramble') initScrambleGame();
+  if(name === 'catch') resetCatchGame();
+}
+
+/* ================= HEART CATCHER (touch-drag basket + collision) ================= */
+let catchInterval, catchTimerInterval, catchRAF;
+let catchScore=0, catchTimeLeft=25, catchActive=false;
+let basketX = 0.5; // 0..1 fraction of zone width
+let fallers = [];
+function resetCatchGame(){
+  clearInterval(catchInterval); clearInterval(catchTimerInterval); cancelAnimationFrame(catchRAF);
+  catchScore=0; catchTimeLeft=25; catchActive=false; fallers=[];
+  document.getElementById('catchScore').textContent='Score: 0 / 15';
+  document.getElementById('catchTime').textContent='Time: 25';
+  document.getElementById('catchStatus').textContent='';
+  document.getElementById('catchStartBtn').style.display='inline-block';
+  document.getElementById('catchStartBtn').textContent='Start';
+  const zone = document.getElementById('catchZone');
+  zone.querySelectorAll('.falling').forEach(f=>f.remove());
+  positionBasket();
+}
+function positionBasket(){
+  const zone = document.getElementById('catchZone');
+  const basket = document.getElementById('basket');
+  const w = zone.clientWidth;
+  basket.style.left = (basketX * w) + 'px';
+}
+function setupCatchPointer(){
+  const zone = document.getElementById('catchZone');
+  zone.onpointerdown = zone.onpointermove = (e)=>{
+    if(!catchActive && e.type==='pointermove') return;
+    const rect = zone.getBoundingClientRect();
+    let x = (e.clientX - rect.left) / rect.width;
+    x = Math.max(0, Math.min(1, x));
+    basketX = x;
+    positionBasket();
+  };
+}
+function startCatchGame(){
+  resetCatchGame();
+  catchActive = true;
+  document.getElementById('catchStartBtn').style.display='none';
+  const zone = document.getElementById('catchZone');
+  setupCatchPointer();
+
+  catchInterval = setInterval(()=>{
+    if(!catchActive) return;
+    const isBad = Math.random() < 0.22;
+    const el = document.createElement('div');
+    el.textContent = isBad ? '💔' : '💗';
+    el.className='falling';
+    const xPct = 4 + Math.random()*88;
+    el.style.left = xPct + '%';
+    zone.appendChild(el);
+    fallers.push({el, xPct, y:-40, speed: 90 + Math.random()*70, bad:isBad, caught:false});
+  }, 650);
+
+  catchTimerInterval = setInterval(()=>{
+    catchTimeLeft--;
+    document.getElementById('catchTime').textContent = 'Time: '+catchTimeLeft;
+    if(catchTimeLeft<=0) endCatchGame();
+  }, 1000);
+
+  let lastT = performance.now();
+  function loop(t){
+    if(!catchActive) return;
+    const dt = (t - lastT)/1000; lastT = t;
+    const zone = document.getElementById('catchZone');
+    const zh = zone.clientHeight, zw = zone.clientWidth;
+    const basketPx = basketX * zw;
+    const catchRange = 34;
+    for(let i=fallers.length-1;i>=0;i--){
+      const f = fallers[i];
+      if(f.caught) continue;
+      f.y += f.speed*dt;
+      f.el.style.top = f.y+'px';
+      const fx = (f.xPct/100)*zw;
+      if(f.y > zh - 60 && f.y < zh - 5 && Math.abs(fx - basketPx) < catchRange){
+        f.caught = true;
+        f.el.remove();
+        fallers.splice(i,1);
+        if(f.bad){
+          catchScore = Math.max(0, catchScore-2);
+          vibrate(20);
+        } else {
+          catchScore++;
+          vibrate(15);
+        }
+        document.getElementById('catchScore').textContent = 'Score: '+catchScore+' / 15';
+        if(catchScore>=15){ endCatchGame(true); return; }
+        continue;
+      }
+      if(f.y > zh + 20){
+        f.el.remove();
+        fallers.splice(i,1);
+      }
+    }
+    catchRAF = requestAnimationFrame(loop);
+  }
+  catchRAF = requestAnimationFrame(loop);
+}
+function endCatchGame(won){
+  catchActive = false;
+  clearInterval(catchInterval); clearInterval(catchTimerInterval); cancelAnimationFrame(catchRAF);
+  const status = document.getElementById('catchStatus');
+  if(won || catchScore>=15){
+    status.textContent = 'U caught them all! 💗 Piece unlocked!';
+    markComplete('catch');
+  } else {
+    status.textContent = 'So close! Try again 🩷';
+  }
+  document.getElementById('catchStartBtn').style.display='inline-block';
+  document.getElementById('catchStartBtn').textContent='Try again';
+}
+
+/* ================= MEMORY MATCH ================= */
+let memFirst=null, memSecond=null, memLock=false, memMatches=0;
+function initMemoryGame(){
+  memFirst=null; memSecond=null; memLock=false; memMatches=0;
+  document.getElementById('memoryStatus').textContent='';
+  const symbols = ['💗','🌸','💌','🎀','✨','🩷'];
+  let deck = [...symbols, ...symbols];
+  deck.sort(()=>Math.random()-0.5);
+  const grid = document.getElementById('memoryGrid');
+  grid.innerHTML='';
+  deck.forEach((sym, idx)=>{
+    const card = document.createElement('div');
+    card.className='mem-card';
+    card.textContent = sym;
+    card.dataset.sym = sym;
+    card.dataset.idx = idx;
+    card.onclick = ()=>flipCard(card);
+    grid.appendChild(card);
+  });
+}
+function flipCard(card){
+  if(memLock || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+  card.classList.add('flipped');
+  vibrate(10);
+  if(!memFirst){ memFirst = card; return; }
+  memSecond = card;
+  memLock = true;
+  if(memFirst.dataset.sym === memSecond.dataset.sym){
+    memFirst.classList.add('matched');
+    memSecond.classList.add('matched');
+    memMatches++;
+    memFirst=null; memSecond=null; memLock=false;
+    if(memMatches===6){
+      document.getElementById('memoryStatus').textContent='All matched! Piece unlocked 💗';
+      markComplete('memory');
+    }
+  } else {
+    setTimeout(()=>{
+      memFirst.classList.remove('flipped');
+      memSecond.classList.remove('flipped');
+      memFirst=null; memSecond=null; memLock=false;
+    }, 800);
+  }
+}
+
+/* ================= WHACK A HEART ================= */
+let whackScore=0, whackTimeLeft=20, whackTimerInterval, whackSpawnInterval, whackActive=false;
+function resetWhackBoard(){
+  clearInterval(whackTimerInterval); clearInterval(whackSpawnInterval);
+  whackScore=0; whackTimeLeft=20; whackActive=false;
+  document.getElementById('whackScore').textContent='Score: 0 / 10';
+  document.getElementById('whackTime').textContent='Time: 20';
+  document.getElementById('whackStatus').textContent='';
+  document.getElementById('whackStartBtn').style.display='inline-block';
+  document.getElementById('whackStartBtn').textContent='Start';
+  const grid = document.getElementById('whackGrid');
+  grid.innerHTML='';
+  for(let i=0;i<9;i++){
+    const hole = document.createElement('div');
+    hole.className='whack-hole';
+    hole.dataset.up='0';
+    hole.onclick = ()=>whackHit(hole);
+    grid.appendChild(hole);
+  }
+}
+function startWhackGame(){
+  resetWhackBoard();
+  whackActive = true;
+  document.getElementById('whackStartBtn').style.display='none';
+  whackSpawnInterval = setInterval(()=>{
+    if(!whackActive) return;
+    const holes = document.querySelectorAll('.whack-hole');
+    holes.forEach(h=>{ h.classList.remove('up'); h.dataset.up='0'; h.textContent=''; });
+    const pick = holes[Math.floor(Math.random()*holes.length)];
+    pick.classList.add('up'); pick.dataset.up='1'; pick.textContent='💗';
+  }, 700);
+  whackTimerInterval = setInterval(()=>{
+    whackTimeLeft--;
+    document.getElementById('whackTime').textContent='Time: '+whackTimeLeft;
+    if(whackTimeLeft<=0) endWhackGame();
+  }, 1000);
+}
+function whackHit(hole){
+  if(!whackActive || hole.dataset.up !== '1') return;
+  hole.dataset.up='0'; hole.classList.remove('up'); hole.textContent='';
+  whackScore++;
+  vibrate(15);
+  document.getElementById('whackScore').textContent='Score: '+whackScore+' / 10';
+  if(whackScore>=10) endWhackGame(true);
+}
+function endWhackGame(won){
+  whackActive=false;
+  clearInterval(whackTimerInterval); clearInterval(whackSpawnInterval);
+  const status = document.getElementById('whackStatus');
+  if(won || whackScore>=10){
+    status.textContent='10 hits! Piece unlocked 💗';
+    markComplete('whack');
+  } else {
+    status.textContent='Almost! Give it another go 🩷';
+  }
+  document.getElementById('whackStartBtn').style.display='inline-block';
+  document.getElementById('whackStartBtn').textContent='Try again';
+}
+
+/* ================= WORD SCRAMBLE ================= */
+const scrambleWords = ['LOVE','HEART','ALINA'];
+let scrambleIdx = 0;
+function shuffleWord(word){
+  let arr = word.split('');
+  let shuffled;
+  do{
+    arr.sort(()=>Math.random()-0.5);
+    shuffled = arr.join('');
+  } while(shuffled === word);
+  return shuffled;
+}
+function initScrambleGame(){
+  scrambleIdx = 0;
+  document.getElementById('scrambleStatus').textContent='';
+  showScrambleWord();
+  const input = document.getElementById('scrambleInput');
+  input.value='';
+  input.onkeydown = (e)=>{
+    if(e.key==='Enter') checkScramble();
+  };
+}
+function showScrambleWord(){
+  const word = scrambleWords[scrambleIdx];
+  document.getElementById('scrambleWord').textContent = shuffleWord(word);
+  document.getElementById('scrambleInput').value='';
+  document.getElementById('scrambleProgress').textContent = 'Word '+(scrambleIdx+1)+' / '+scrambleWords.length;
+}
+function checkScramble(){
+  const input = document.getElementById('scrambleInput');
+  const guess = input.value.trim().toUpperCase();
+  const answer = scrambleWords[scrambleIdx];
+  const status = document.getElementById('scrambleStatus');
+  if(guess === answer){
+    scrambleIdx++;
+    vibrate(15);
+    if(scrambleIdx >= scrambleWords.length){
+      status.textContent = 'All words solved! Piece unlocked 💗';
+      markComplete('scramble');
+    } else {
+      status.textContent = 'Yes! ✨ next word...';
+      setTimeout(showScrambleWord, 500);
+    }
+  } else {
+    status.textContent = 'Not quite, try again 🩷';
+  }
+}
+
+/* ================= LETTER ENVELOPE ================= */
+function openEnvelope(){
+  const env = document.getElementById('envelope');
+  if(env.classList.contains('open')) return;
+  env.classList.add('open');
+  document.getElementById('envHint').style.display='none';
+  spawnConfetti();
+  vibrate([30,20,30,20,60]);
+  setTimeout(()=>{
+    document.getElementById('letterPaper').classList.add('show');
+  }, 500);
+}
+
+window.addEventListener('resize', ()=>{ if(document.getElementById('screen-catch').classList.contains('active')) positionBasket(); });
+
+refreshHub();
+</script>
+</body>
+</html>
